@@ -1,6 +1,6 @@
 {
   "name": "@luismiguelbravo/ngx-emoji-mart",
-  "version": "22.3.0-build.1",
+  "version": "22.3.0-build.2",
   "license": "MIT",
   "scripts": {
     "ng": "ng",

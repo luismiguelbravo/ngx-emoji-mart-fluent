@@ -35,7 +35,7 @@ const CUSTOM_EMOJIS = [
   imports: [CommonModule, PickerComponent, FooterComponent],
 })
 export class AppComponent {
-  themes = ['native', 'apple', 'google', 'twitter', 'facebook'];
+  themes = ['native'];
   darkMode: undefined | boolean = !!(
     typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches
   );
