@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { environment } from '../environments/environment';
@@ -31,7 +31,8 @@ const CUSTOM_EMOJIS = [
   selector: 'app-root',
   templateUrl: './app.component.html',
   standalone: true,
-  imports: [CommonModule, PickerComponent, EmojiComponent, FooterComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [CommonModule, PickerComponent, FooterComponent],
 })
 export class AppComponent {
   themes = ['native', 'apple', 'google', 'twitter', 'facebook'];

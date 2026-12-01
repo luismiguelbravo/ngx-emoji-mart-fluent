@@ -9,6 +9,7 @@ import {
   OnInit,
   Output,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
@@ -59,6 +60,7 @@ let id = 0;
   `,
   preserveWhitespaces: false,
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FormsModule],
 })
 export class SearchComponent implements AfterViewInit, OnInit, OnDestroy {

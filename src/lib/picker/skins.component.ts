@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 
 import { Emoji } from '@luismiguelbravo/ngx-emoji-mart/ngx-emoji';
@@ -7,32 +7,33 @@ import { Emoji } from '@luismiguelbravo/ngx-emoji-mart/ngx-emoji';
   selector: 'emoji-skins',
   template: `
     <section class="emoji-mart-skin-swatches" [class.opened]="opened">
-      <span
-        *ngFor="let skinTone of skinTones"
-        class="emoji-mart-skin-swatch"
-        [class.selected]="skinTone === skin"
-      >
+      @for (skinTone of skinTones; track skinTone) {
         <span
-          (click)="handleClick(skinTone)"
-          (keyup.enter)="handleClick(skinTone)"
-          (keyup.space)="handleClick(skinTone)"
-          class="emoji-mart-skin emoji-mart-skin-tone-{{ skinTone }}"
-          role="button"
-          [tabIndex]="tabIndex(skinTone)"
-          [attr.aria-hidden]="!isVisible(skinTone)"
-          [attr.aria-pressed]="pressed(skinTone)"
-          [attr.aria-haspopup]="!!isSelected(skinTone)"
-          [attr.aria-expanded]="expanded(skinTone)"
-          [attr.aria-label]="i18n.skintones[skinTone]"
-          [attr.title]="i18n.skintones[skinTone]"
-        ></span>
-      </span>
+          class="emoji-mart-skin-swatch"
+          [class.selected]="skinTone === skin"
+          >
+          <span
+            (click)="handleClick(skinTone)"
+            (keyup.enter)="handleClick(skinTone)"
+            (keyup.space)="handleClick(skinTone)"
+            class="emoji-mart-skin emoji-mart-skin-tone-{{ skinTone }}"
+            role="button"
+            [tabIndex]="tabIndex(skinTone)"
+            [attr.aria-hidden]="!isVisible(skinTone)"
+            [attr.aria-pressed]="pressed(skinTone)"
+            [attr.aria-haspopup]="!!isSelected(skinTone)"
+            [attr.aria-expanded]="expanded(skinTone)"
+            [attr.aria-label]="i18n.skintones[skinTone]"
+            [attr.title]="i18n.skintones[skinTone]"
+          ></span>
+        </span>
+      }
     </section>
-  `,
+    `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   preserveWhitespaces: false,
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
 })
 export class SkinComponent {
   /** currently selected skin */

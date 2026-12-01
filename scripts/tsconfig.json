@@ -1,13 +1,14 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "lib": ["es2018"],
     "target": "es2018",
-    "module": "commonjs",
+    "module": "preserve",
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "strict": true,
+    "types": ["node"],
     "noImplicitAny": false,
     "noUnusedLocals": true,
     "declaration": true,

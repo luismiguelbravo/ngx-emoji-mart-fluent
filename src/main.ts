@@ -1,3 +1,4 @@
+import { provideZoneChangeDetection } from "@angular/core";
 import { bootstrapApplication } from '@angular/platform-browser';
 
 import { setupGoogleAnalytics } from './ga';
@@ -9,4 +10,4 @@ if (environment.vercel) {
   setupGoogleAnalytics();
 }
 
-bootstrapApplication(AppComponent);
+bootstrapApplication(AppComponent, {providers: [provideZoneChangeDetection()]});

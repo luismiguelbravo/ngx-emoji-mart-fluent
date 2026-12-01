@@ -1,6 +1,6 @@
 import * as emojiDataRaw from 'emoji-datasource/emoji.json';
 import fs from 'fs';
-import path from 'node:path';
+import * as path from 'node:path';
 import inflection from 'inflection';
 import stringifyObject from 'stringify-object';
 import { fileURLToPath } from "node:url";
@@ -99,7 +99,10 @@ emojiData.forEach((datum: any) => {
   datum.text = datum.text || '';
   delete datum.texts;
 
-  const keywords = emojiLib[unifiedToNative(datum.unified)];
+  const nativeEmoji = unifiedToNative(datum.unified);
+  const keywords = Object.prototype.hasOwnProperty.call(emojiLib, nativeEmoji)
+    ? emojiLib[nativeEmoji as keyof typeof emojiLib]
+    : undefined;
   if (keywords) {
     datum.keywords = keywords;
   }
