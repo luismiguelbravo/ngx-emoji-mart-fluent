@@ -4,8 +4,8 @@ on:
   release:
     types: [published]
   # Opcional: Si prefieres que se dispare al hacer push manual a la rama main:
-  # push:
-  #   branches: [ main ]
+  push:
+    branches: [ main ]
 
 jobs:
   publish:
