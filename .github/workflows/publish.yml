@@ -23,7 +23,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           registry-url: 'https://registry.npmjs.org'
           cache: npm
 
@@ -40,7 +40,13 @@ jobs:
         run: npm run build
 
       - name: Publish to npm
-        run: npm publish --access public --provenance
+        run: |
+          package_version=$(node -p 'require("./package.json").version')
+          if [[ "$package_version" == *-* ]]; then
+            npm publish --access public --provenance --tag next
+          else
+            npm publish --access public --provenance
+          fi
         working-directory: ./dist # O la ruta exacta donde se genera tu build compilada
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
