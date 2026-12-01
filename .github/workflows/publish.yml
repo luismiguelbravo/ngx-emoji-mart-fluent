@@ -1,39 +1,39 @@
-# name: Publish to npm
+name: Publish to npm
 
-# on:
-#   release:
-#     types: [published]
-#   # Opcional: Si prefieres que se dispare al hacer push manual a la rama main:
-#   push:
-#     branches: [ main ]
+on:
+  release:
+    types: [published]
+  # Opcional: Si prefieres que se dispare al hacer push manual a la rama main:
+  push:
+    branches: [ main ]
 
-# jobs:
-#   publish:
-#     runs-on: ubuntu-latest
+jobs:
+  publish:
+    runs-on: ubuntu-latest
     
-#     # Permisos necesarios para generar la procedencia (provenance) con npm
-#     permissions:
-#       id-token: write
-#       contents: read
+    # Permisos necesarios para generar la procedencia (provenance) con npm
+    permissions:
+      id-token: write
+      contents: read
 
-#     steps:
-#       - name: Checkout code
-#         uses: actions/checkout@v4
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-#       - name: Setup Node.js
-#         uses: actions/setup-node@v4
-#         with:
-#           node-version: 20
-#           registry-url: 'https://registry.npmjs.org'
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: 'https://registry.npmjs.org'
 
-#       - name: Install dependencies
-#         run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-#       - name: Build library
-#         run: npm run build
+      - name: Build library
+        run: npm run build
 
-#       - name: Publish to npm
-#         run: npm publish --access public --provenance
-#         working-directory: ./dist # O la ruta exacta donde se genera tu build compilada
-#         env:
-#           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish to npm
+        run: npm publish --access public --provenance
+        working-directory: ./dist # O la ruta exacta donde se genera tu build compilada
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
