@@ -1,5 +1,5 @@
 import { EventEmitter } from '@angular/core';
-import { EmojiCategory } from '@ctrl/ngx-emoji-mart/ngx-emoji';
+import { EmojiCategory } from '@luismiguelbravo/ngx-emoji-mart/ngx-emoji';
 import * as i0 from "@angular/core";
 export declare class AnchorsComponent {
     categories: EmojiCategory[];

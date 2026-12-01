@@ -1,5 +1,5 @@
 import { EventEmitter } from '@angular/core';
-import { Emoji } from '@ctrl/ngx-emoji-mart/ngx-emoji';
+import { Emoji } from '@luismiguelbravo/ngx-emoji-mart/ngx-emoji';
 import * as i0 from "@angular/core";
 export declare class SkinComponent {
     /** currently selected skin */

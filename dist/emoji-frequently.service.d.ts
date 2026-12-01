@@ -1,4 +1,4 @@
-import { EmojiData } from '@ctrl/ngx-emoji-mart/ngx-emoji';
+import { EmojiData } from '@luismiguelbravo/ngx-emoji-mart/ngx-emoji';
 import * as i0 from "@angular/core";
 export declare class EmojiFrequentlyService {
     private platformId;

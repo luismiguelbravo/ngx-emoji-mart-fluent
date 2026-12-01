@@ -1,7 +1,10 @@
 {
-  "name": "@ctrl/ngx-emoji-mart/ngx-emoji",
-  "author": "scttcper",
-  "repository": "scttcper/ngx-emoji-mart",
+  "name": "@luismiguelbravo/ngx-emoji-mart/ngx-emoji",
+  "author": "luismiguelbravo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luismiguelbravo/ngx-emoji-mart-fluent.git"
+  },
   "license": "MIT",
   "sideEffects": [ "*.css" ]
 }

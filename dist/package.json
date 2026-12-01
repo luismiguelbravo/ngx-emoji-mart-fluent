@@ -1,8 +1,11 @@
 {
-  "name": "@ctrl/ngx-emoji-mart",
-  "version": "0.0.0",
+  "name": "@luismiguelbravo/ngx-emoji-mart",
+  "version": "0.0.9",
   "homepage": "https://ngx-emoji-mart.vercel.app",
-  "repository": "scttcper/ngx-emoji-mart",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luismiguelbravo/ngx-emoji-mart-fluent.git"
+  },
   "license": "MIT",
   "description": "Customizable Slack-like emoji picker for Angular",
   "peerDependencies": {
@@ -17,15 +20,15 @@
     },
     ".": {
       "types": "./index.d.ts",
-      "esm2022": "./esm2022/ctrl-ngx-emoji-mart.mjs",
-      "esm": "./esm2022/ctrl-ngx-emoji-mart.mjs",
-      "default": "./fesm2022/ctrl-ngx-emoji-mart.mjs"
+      "esm2022": "./esm2022/luismiguelbravo-ngx-emoji-mart.mjs",
+      "esm": "./esm2022/luismiguelbravo-ngx-emoji-mart.mjs",
+      "default": "./fesm2022/luismiguelbravo-ngx-emoji-mart.mjs"
     },
     "./ngx-emoji": {
       "types": "./ngx-emoji/index.d.ts",
-      "esm2022": "./esm2022/ngx-emoji/ctrl-ngx-emoji-mart-ngx-emoji.mjs",
-      "esm": "./esm2022/ngx-emoji/ctrl-ngx-emoji-mart-ngx-emoji.mjs",
-      "default": "./fesm2022/ctrl-ngx-emoji-mart-ngx-emoji.mjs"
+      "esm2022": "./esm2022/ngx-emoji/luismiguelbravo-ngx-emoji-mart-ngx-emoji.mjs",
+      "esm": "./esm2022/ngx-emoji/luismiguelbravo-ngx-emoji-mart-ngx-emoji.mjs",
+      "default": "./fesm2022/luismiguelbravo-ngx-emoji-mart-ngx-emoji.mjs"
     }
   },
   "sideEffects": [
@@ -45,7 +48,7 @@
       "master"
     ]
   },
-  "module": "fesm2022/ctrl-ngx-emoji-mart.mjs",
+  "module": "fesm2022/luismiguelbravo-ngx-emoji-mart.mjs",
   "typings": "index.d.ts",
   "dependencies": {
     "tslib": "^2.3.0"

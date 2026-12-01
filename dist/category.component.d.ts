@@ -1,4 +1,4 @@
-import { Emoji, EmojiService } from '@ctrl/ngx-emoji-mart/ngx-emoji';
+import { Emoji, EmojiService } from '@luismiguelbravo/ngx-emoji-mart/ngx-emoji';
 import { AfterViewInit, ChangeDetectorRef, ElementRef, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { Observable } from 'rxjs';
 import { EmojiFrequentlyService } from './emoji-frequently.service';

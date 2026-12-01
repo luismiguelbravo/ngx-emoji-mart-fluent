@@ -1,4 +1,4 @@
-import { EmojiData, EmojiService } from '@ctrl/ngx-emoji-mart/ngx-emoji';
+import { EmojiData, EmojiService } from '@luismiguelbravo/ngx-emoji-mart/ngx-emoji';
 import * as i0 from "@angular/core";
 export declare class EmojiSearch {
     private emojiService;

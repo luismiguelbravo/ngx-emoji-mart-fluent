@@ -1,8 +1,11 @@
 {
-  "name": "@ctrl/ngx-emoji-mart",
-  "version": "0.0.0",
+  "name": "@luismiguelbravo/ngx-emoji-mart",
+  "version": "0.0.9",
   "homepage": "https://ngx-emoji-mart.vercel.app",
-  "repository": "scttcper/ngx-emoji-mart",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luismiguelbravo/ngx-emoji-mart-fluent.git"
+  },
   "license": "MIT",
   "description": "Customizable Slack-like emoji picker for Angular",
   "peerDependencies": {

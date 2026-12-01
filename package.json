@@ -74,7 +74,10 @@
     "typescript": "5.0.4",
     "zone.js": "0.13.0"
   },
-  "repository": "scttcper/ngx-emoji-mart",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luismiguelbravo/ngx-emoji-mart-fluent.git"
+  },
   "engines": {
     "node": ">= 14"
   },

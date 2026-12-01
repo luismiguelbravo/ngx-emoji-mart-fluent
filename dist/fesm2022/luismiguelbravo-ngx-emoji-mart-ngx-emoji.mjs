@@ -34396,4 +34396,4 @@ i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "16.0.5", ngImpor
  */
 
 export { DEFAULT_BACKGROUNDFN, EmojiComponent, EmojiModule, EmojiService, categories, emojis, skins };
-//# sourceMappingURL=ctrl-ngx-emoji-mart-ngx-emoji.mjs.map
+//# sourceMappingURL=luismiguelbravo-ngx-emoji-mart-ngx-emoji.mjs.map

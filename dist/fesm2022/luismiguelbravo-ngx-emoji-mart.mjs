@@ -2,8 +2,8 @@ import * as i2 from '@angular/common';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import * as i0 from '@angular/core';
 import { EventEmitter, Component, ChangeDetectionStrategy, Input, Output, PLATFORM_ID, Injectable, Inject, ViewChild, ViewChildren, NgModule } from '@angular/core';
-import * as i1 from '@ctrl/ngx-emoji-mart/ngx-emoji';
-import { EmojiComponent, categories as categories$1 } from '@ctrl/ngx-emoji-mart/ngx-emoji';
+import * as i1 from '@luismiguelbravo/ngx-emoji-mart/ngx-emoji';
+import { EmojiComponent, categories as categories$1 } from '@luismiguelbravo/ngx-emoji-mart/ngx-emoji';
 import { Subject, fromEvent, takeUntil } from 'rxjs';
 import * as i2$1 from '@angular/forms';
 import { FormsModule } from '@angular/forms';
@@ -1849,4 +1849,4 @@ i0.ɵɵngDeclareClassMetadata({ minVersion: "12.0.0", version: "16.0.5", ngImpor
  */
 
 export { AnchorsComponent, CategoryComponent, EmojiFrequentlyService, EmojiSearch, PickerComponent, PickerModule, PreviewComponent, SearchComponent, SkinComponent };
-//# sourceMappingURL=ctrl-ngx-emoji-mart.mjs.map
+//# sourceMappingURL=luismiguelbravo-ngx-emoji-mart.mjs.map
