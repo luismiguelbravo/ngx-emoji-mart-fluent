@@ -1,6 +1,6 @@
 {
-  "name": "@ctrl/ngx-emoji-mart",
-  "version": "0.0.5",
+  "name": "@luismiguelbravo/ngx-emoji-mart",
+  "version": "0.0.7",
   "license": "MIT",
   "scripts": {
     "ng": "ng",
@@ -24,7 +24,6 @@
     "cy:run": "cypress run",
     "e2e:ci": "cross-env CI=true start-test serve:integration:static 4200 cy:run"
   },
-  "private": true,
   "devDependencies": {
     "@angular-devkit/build-angular": "16.0.5",
     "@angular-eslint/builder": "16.0.3",
