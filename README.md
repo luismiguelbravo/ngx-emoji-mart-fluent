@@ -1,7 +1,7 @@
 
 # npm install @luismiguelbravo/ngx-emoji-mart
 
-fork of ngx-emoji-mart plus microsoft teams emoji pack
+Fork of @ctrl/ngx-emoji-mart (https://github.com/scttcper/ngx-emoji-mart) plus microsoft teams emoji pack
 
 Demo https://0x101.app/categorias
 
