@@ -27,7 +27,7 @@ import { EmojiFrequentlyService } from './emoji-frequently.service';
       [attr.aria-label]="i18n.categories[id]"
       [class.emoji-mart-no-results]="noEmojiToDisplay"
       [ngStyle]="containerStyles"
-    >
+      >
       <div class="emoji-mart-category-label" [ngStyle]="labelStyles" [attr.data-name]="name">
         <!-- already labeled by the section aria-label -->
         <span #label [ngStyle]="labelSpanStyles" aria-hidden="true">
@@ -35,10 +35,35 @@ import { EmojiFrequentlyService } from './emoji-frequently.service';
         </span>
       </div>
 
-      <div *ngIf="virtualize; else normalRenderTemplate">
-        <div *ngIf="filteredEmojis$ | async as filteredEmojis">
+      @if (virtualize) {
+        <div>
+          @if (filteredEmojis$ | async; as filteredEmojis) {
+            <div>
+              @for (emoji of filteredEmojis; track trackById($index, emoji)) {
+                <ngx-emoji
+                  [emoji]="emoji"
+                  [size]="emojiSize"
+                  [skin]="emojiSkin"
+                  [isNative]="emojiIsNative"
+                  [set]="emojiSet"
+                  [sheetSize]="emojiSheetSize"
+                  [forceSize]="emojiForceSize"
+                  [tooltip]="emojiTooltip"
+                  [backgroundImageFn]="emojiBackgroundImageFn"
+                  [imageUrlFn]="emojiImageUrlFn"
+                  [hideObsolete]="hideObsolete"
+                  [useButton]="emojiUseButton"
+                  (emojiOverOutsideAngular)="emojiOverOutsideAngular.emit($event)"
+                  (emojiLeaveOutsideAngular)="emojiLeaveOutsideAngular.emit($event)"
+                  (emojiClickOutsideAngular)="emojiClickOutsideAngular.emit($event)"
+                ></ngx-emoji>
+              }
+            </div>
+          }
+        </div>
+      } @else {
+        @for (emoji of emojisToDisplay; track trackById($index, emoji)) {
           <ngx-emoji
-            *ngFor="let emoji of filteredEmojis; trackBy: trackById"
             [emoji]="emoji"
             [size]="emojiSize"
             [skin]="emojiSkin"
@@ -55,52 +80,34 @@ import { EmojiFrequentlyService } from './emoji-frequently.service';
             (emojiLeaveOutsideAngular)="emojiLeaveOutsideAngular.emit($event)"
             (emojiClickOutsideAngular)="emojiClickOutsideAngular.emit($event)"
           ></ngx-emoji>
-        </div>
-      </div>
+        }
+      }
 
-      <div *ngIf="noEmojiToDisplay">
+      @if (noEmojiToDisplay) {
         <div>
-          <ngx-emoji
-            [emoji]="notFoundEmoji"
-            [size]="38"
-            [skin]="emojiSkin"
-            [isNative]="emojiIsNative"
-            [set]="emojiSet"
-            [sheetSize]="emojiSheetSize"
-            [forceSize]="emojiForceSize"
-            [tooltip]="emojiTooltip"
-            [backgroundImageFn]="emojiBackgroundImageFn"
-            [useButton]="emojiUseButton"
-          ></ngx-emoji>
+          <div>
+            <ngx-emoji
+              [emoji]="notFoundEmoji"
+              [size]="38"
+              [skin]="emojiSkin"
+              [isNative]="emojiIsNative"
+              [set]="emojiSet"
+              [sheetSize]="emojiSheetSize"
+              [forceSize]="emojiForceSize"
+              [tooltip]="emojiTooltip"
+              [backgroundImageFn]="emojiBackgroundImageFn"
+              [useButton]="emojiUseButton"
+            ></ngx-emoji>
+          </div>
+          <div class="emoji-mart-no-results-label">
+            {{ i18n.notfound }}
+          </div>
         </div>
+      }
 
-        <div class="emoji-mart-no-results-label">
-          {{ i18n.notfound }}
-        </div>
-      </div>
     </section>
 
-    <ng-template #normalRenderTemplate>
-      <ngx-emoji
-        *ngFor="let emoji of emojisToDisplay; trackBy: trackById"
-        [emoji]="emoji"
-        [size]="emojiSize"
-        [skin]="emojiSkin"
-        [isNative]="emojiIsNative"
-        [set]="emojiSet"
-        [sheetSize]="emojiSheetSize"
-        [forceSize]="emojiForceSize"
-        [tooltip]="emojiTooltip"
-        [backgroundImageFn]="emojiBackgroundImageFn"
-        [imageUrlFn]="emojiImageUrlFn"
-        [hideObsolete]="hideObsolete"
-        [useButton]="emojiUseButton"
-        (emojiOverOutsideAngular)="emojiOverOutsideAngular.emit($event)"
-        (emojiLeaveOutsideAngular)="emojiLeaveOutsideAngular.emit($event)"
-        (emojiClickOutsideAngular)="emojiClickOutsideAngular.emit($event)"
-      ></ngx-emoji>
-    </ng-template>
-  `,
+    `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   preserveWhitespaces: false,
   standalone: true,
